@@ -29,5 +29,8 @@ RUN chmod 0755 /algo/algo-docker.sh
 # Note that not running as root will break if we don't have a matching userid
 # in the container. The filesystem has also been set up to assume root.
 USER root
+
+# Run as non-root user for security
+USER 1001
 CMD [ "/algo/algo-docker.sh" ]
 ENTRYPOINT [ "/sbin/tini", "--" ]
